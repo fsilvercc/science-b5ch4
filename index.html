@@ -108,13 +108,15 @@ body{overflow-x:clip}
 @media(max-width:800px){.bench .wire{--ph:112px}.pic{padding:6px 4px;border-width:3px;border-radius:15px}.bench .lamp{width:84px;height:84px;margin-bottom:-13px}.ani{width:200px}.pic .ani{width:100%}}
 @media print{.ph .say,#pal{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.zap{opacity:1}}
+
+footer #hits{margin-top:12px}footer #hits[hidden]{display:none}#hits a{display:inline-block}#hits img{display:block;height:22px;max-width:100%}
 </style>
 </head>
 <body>
 <header class="top"><div><a class="brand" href="#/"><i>第四章</i>國中理化複習站</a><nav class="main" aria-label="主選單"><a href="#/">單元</a><a href="#/practice">題目練習</a><a href="#/wrong">錯題本<span id="bd" hidden></span></a><a href="#/record">學習紀錄</a></nav></div></header>
 <p id="ns" hidden>這個瀏覽器目前無法儲存紀錄（可能是無痕模式），關閉網頁後錯題會消失。</p>
 <main id="app"></main>
-<footer><p>製作：<b>陳國坤</b></p><p>桃園市立過嶺國中教務主任・桃園市國教輔導團自然分團兼任輔導員</p></footer>
+<footer><p>製作：<b>陳國坤</b></p><p>桃園市立過嶺國中教務主任・桃園市國教輔導團自然分團兼任輔導員</p><p id="hits" hidden></p></footer>
 <noscript>請開啟瀏覽器的 JavaScript 功能。</noscript>
 <script>
 /* ===== 單元與題庫：要增修題目改這一段 ===== */
@@ -375,6 +377,14 @@ function route(){
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(location.hash!=='#/quiz'||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;const k='1234'.indexOf(e.key);if(k<0)return;const b=app.querySelectorAll('.op')[k];if(b&&!b.disabled)b.click()});
 route();
+
+/* 瀏覽計數（hits.sh，與自然科網站相同）：只在 GitHub Pages 上計數；服務連不上時自動隱藏 */
+(()=>{const b=document.getElementById('hits');if(!b||!location.hostname.endsWith('.github.io'))return;
+const key=location.hostname+location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'');
+const a=document.createElement('a'),i=document.createElement('img');
+a.href='https://hits.sh/'+key+'/';a.target='_blank';a.rel='noopener';i.alt='瀏覽次數（今日／累計）';i.onload=()=>{b.hidden=false};
+i.src='https://hits.sh/'+key+'.svg?view=today-total&style=flat&label='+encodeURIComponent('瀏覽次數（今日／累計）')+'&color=c2540a&labelColor=4a5560';
+a.append(i);b.append(a)})();
 </script>
 </body>
 </html>
